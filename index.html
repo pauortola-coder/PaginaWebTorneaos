@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripción TorneoGG 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="contenedor">
+  <header class="cabecera">
+    <h1>TorneoGG 2025</h1>
+    <p>Rellena el formulario para apuntarte al torneo</p>
+  </header>
+  <form id="formulario" novalidate>
+    <p class="nota-obligatorio"><span class="asterisco">*</span> Campos obligatorios</p>
+    <div class="campo">
+      <label for="nombre">Nombre completo <span class="asterisco">*</span></label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos García" required minlength="3" maxlength="60" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" autocomplete="name">
+      <span class="msg-error" id="error-nombre" role="alert"></span>
+    </div>
+    <div class="campo">
+      <label for="email">Correo electrónico <span class="asterisco">*</span></label>
+      <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+      <span class="msg-error" id="error-email" role="alert"></span>
+    </div>
+    <div class="fila-2col">
+      <div class="campo">
+        <label for="edad">Edad <span class="asterisco">*</span></label>
+        <input type="number" id="edad" name="edad" placeholder="Ej: 20" required min="16" max="60">
+        <span class="msg-error" id="error-edad" role="alert"></span>
+      </div>
+      <div class="campo">
+        <label for="fechaNacimiento">Fecha de nacimiento <span class="asterisco">*</span></label>
+        <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+        <span class="msg-error" id="error-fechaNacimiento" role="alert"></span>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="juego">Juego en el que participas <span class="asterisco">*</span></label>
+      <select id="juego" name="juego" required>
+        <option value="">-- Selecciona un juego --</option>
+        <option value="lol">League of Legends</option>
+        <option value="valorant">Valorant</option>
+        <option value="cs2">Counter-Strike 2</option>
+        <option value="eafc">EA Sports FC 25</option>
+        <option value="fortnite">Fortnite</option>
+        <option value="otro">Otro</option>
+      </select>
+      <span class="msg-error" id="error-juego" role="alert"></span>
+    </div>
+    <div class="campo">
+      <fieldset>
+        <legend>Nivel de experiencia <span class="asterisco">*</span></legend>
+        <div class="grupo-radio">
+          <label><input type="radio" name="nivel" value="principiante"> Principiante</label>
+          <label><input type="radio" name="nivel" value="intermedio"> Intermedio</label>
+          <label><input type="radio" name="nivel" value="avanzado"> Avanzado</label>
+          <label><input type="radio" name="nivel" value="profesional"> Profesional</label>
+        </div>
+      </fieldset>
+      <span class="msg-error" id="error-nivel" role="alert"></span>
+    </div>
+    <div class="campo">
+      <label for="comentarios">Comentarios <small>(opcional)</small></label>
+      <textarea id="comentarios" name="comentarios" rows="4" maxlength="300" placeholder="Cuéntanos algo sobre ti o tu equipo..."></textarea>
+      <span class="contador-chars" id="contador" aria-live="polite">0 / 300</span>
+      <span class="msg-error" id="error-comentarios" role="alert"></span>
+    </div>
+    <div class="campo campo-check">
+      <label>
+        <input type="checkbox" id="condiciones" name="condiciones" required>
+        Acepto el reglamento del torneo y la política de privacidad <span class="asterisco">*</span>
+      </label>
+      <span class="msg-error" id="error-condiciones" role="alert"></span>
+    </div>
+    <button type="submit" id="btnEnviar">Inscribirme al torneo</button>
+  </form>
+  <div id="exito" class="exito" hidden>
+    <div class="exito-icono" aria-hidden="true">✓</div>
+    <h2>¡Inscripción completada!</h2>
+    <p>Gracias por apuntarte. Recibirás toda la información en tu correo electrónico.</p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
